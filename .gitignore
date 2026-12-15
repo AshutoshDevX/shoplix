@@ -6,3 +6,4 @@ node_modules/
 
 # SQLite database files
 *.db
+database.db
