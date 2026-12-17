@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs'
 import { db } from '../config/db.js';
 import { sendEmail } from '../utils/sendEmail.js';
+import { serverError } from '../utils/serverError.js';
 export const registerUser = async (req, res) => {
     const { name, email, password } = req.body;
 
@@ -50,10 +51,7 @@ export const registerUser = async (req, res) => {
             message: "Registration successful. Please verify your email."
         })
     } catch (err) {
-        console.error("error: ", err)
-        res.status(500).json({
-            error: "Internal server error",
-        })
+        return serverError(res,err)
     }
 }
 
@@ -125,11 +123,7 @@ export const loginUser = async (req, res) => {
         });
 
     } catch (err) {
-        console.error(err);
-
-        return res.status(500).json({
-            message: "Internal server error"
-        });
+        return serverError(res,err);
     }
 };
 
@@ -139,9 +133,6 @@ export const getUsers = async(req, res) => {
         const users = await db.all('select id, name, email, role from users')
         res.json(users)
     }catch(err){
-        console.error(err)
-        res.status(500).json({
-            message: "Internal server error"
-        })
+        return serverError(res,err);
     }
 }

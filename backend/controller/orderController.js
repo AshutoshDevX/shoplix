@@ -1,6 +1,6 @@
 import { db } from "../config/db.js"
 import { sendEmail } from "../utils/sendEmail.js"
-
+import { serverError } from "../utils/serverError.js";
 
 export const createOrder = async (req, res) => {
     const { items, address, paymentId } = req.body;
@@ -145,8 +145,7 @@ export const getMyOrders = async(req,res)=>{
 
         res.json({success:true,message:"Orders fetch successfully",orders})
     }catch(err){
-        console.error("Error: ",err)
-        res.status(500).json({message: "Internal server error"})
+        return serverError(res,err);
     }
 }
 
@@ -168,8 +167,7 @@ export const getOrders = async(req,res)=>{
 
         res.json({success:true,message:"Orders fetch successfully",orders})
     }catch(err){
-        console.error("Error: ",err)
-        res.status(500).json({message: "Internal server error"})
+        return serverError(res,err);
     }
 }
 
@@ -197,7 +195,6 @@ export const updateOrderStatus = async(req,res)=>{
         const order = await db.get('select * from orders where id=?',[orderId])
         res.json({message: "Order status updated successfully",order})
     }catch(err){
-        console.error("Error:",err)
-        res.status(500).json({message: "Internal server error"})
+        return serverError(res,err);
     }
 }

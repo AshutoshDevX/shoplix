@@ -1,15 +1,14 @@
 import cloudinary from "../config/cloudinary.js";
 import { db } from "../config/db.js";
 import path from 'path';
-
+import { serverError } from "../utils/serverError.js";
 
 export const getProducts = async(req,res)=>{
     try{
         const result = await db.all('select * from products')
         res.json(result)
     }catch(err){
-        console.error(err)
-        res.status(500).json({message: "Internal server error!"})
+        return serverError(res,err);
     }
 }
 
@@ -41,8 +40,7 @@ export const getProductById = async(req,res)=>{
         })
 
     }catch(err){
-        console.error(err)
-        res.status(500).json({message:"Internal server error!"})
+        return serverError(res,err);
     }
 }
 
@@ -86,8 +84,7 @@ export const createProduct = async (req, res) => {
         res.json(savedProduct)
         
     } catch (error) {
-        console.error(error);
-        res.status(500).json({message: "Internal server error!"})
+        return serverError(res,err);
     }
 
 }
@@ -180,12 +177,7 @@ export const updateProduct = async (req, res) => {
         });
 
     } catch (err) {
-        console.error("Update product error:", err);
-
-        return res.status(500).json({
-            success: false,
-            message: "Internal server error"
-        });
+        return serverError(res,err);
     }
 };
 
@@ -220,11 +212,6 @@ export const deleteProduct = async (req, res) => {
         });
 
     } catch (err) {
-        console.error("Delete product error:", err);
-
-        return res.status(500).json({
-            success: false,
-            message: "Internal server error"
-        });
+        return serverError(res,err);
     }
 };
