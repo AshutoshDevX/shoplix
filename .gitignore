@@ -6,4 +6,9 @@ node_modules/
 
 # SQLite database files
 *.db
+
 database.db
+
+# Upload files and media
+backend/uploads/*
+!backend/uploads/.gitkeep
