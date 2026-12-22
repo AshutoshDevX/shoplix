@@ -6,6 +6,7 @@ import {router as authRouter} from './routes/authRoutes.js'
 import {router as productRouter} from './routes/productRoutes.js'
 import {router as orderRouter } from './routes/orderRoutes.js'
 import {router as paymentRouter } from './routes/paymentRoutes.js'
+import {router as analyticsRouter } from './routes/analyticsRoutes.js'
 dotenv.config();
 import { db } from './config/db.js';
 
@@ -39,7 +40,7 @@ app.use('/api/auth', authRouter )
 app.use('/api/products', productRouter )
 app.use('/api/orders', orderRouter)
 app.use('/api/payment', paymentRouter)
-// app.use('/api/analytics')
+app.use('/api/analytics', analyticsRouter)
 
 
 app.listen(PORT, ()=>{
